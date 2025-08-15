@@ -1,0 +1,48 @@
+{
+  "id": "mythos-llc",
+  "name": "Mythos LLC Corporate Horror",
+  "description": "Professional cosmic horror terminology - ancient entities in business casual",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "vocabulary",
+  "vocabulary": {
+    "tabs": {
+      "dashboard": "Command Center",
+      "agents": "Consultants", 
+      "knowledge": "Case Files",
+      "shifts": "Sessions",
+      "mcpTools": "Protocols",
+      "settings": "Configuration"
+    },
+    "entities": {
+      "agents": "Consultants",
+      "agent": "Consultant",
+      "users": "Clients",
+      "user": "Client",
+      "knowledgeItems": "case files",
+      "knowledgeEmpty": "No case files found",
+      "toolCalls": "Protocol Invocations",
+      "started": "Initiated",
+      "actions": "Operations",
+      "shiftsEmpty": "No sessions found",
+      "allAgents": "All Consultants"
+    },
+    "agentStatus": {
+      "candidate": "under review",
+      "hired": "active consultant",
+      "fired": "terminated",
+      "retired": "emeritus"
+    },
+    "actions": {
+      "addKnowledge": "File Case",
+      "addFirstKnowledge": "Create First Case File",
+      "runTool": "Execute Protocol",
+      "executeTool": "Run Procedure",
+      "callTool": "Invoke Method"
+    },
+    "descriptions": {
+      "knowledgeEmptyDescription": "Begin documenting cases and procedures for the consulting firm!",
+      "shiftsDescription": "Consultant engagement sessions with protocol tracking"
+    }
+  }
+}

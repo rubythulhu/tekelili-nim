@@ -1,0 +1,29 @@
+{
+  "id": "palmer-industries",
+  "name": "Palmer Industries Dystopian",
+  "description": "Philip K. Dick corporate theme - paranoid professionalism meets existential uncertainty",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "web-theme",
+  "colors": {
+    "primary": "#37474f",
+    "secondary": "#546e7a",
+    "accent": "#ff5722",
+    "secondaryAccent": "#ffc107",
+    "background": "#0f1419",
+    "foreground": "#eceff1"
+  },
+  "fonts": {
+    "googleFonts": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;500&display=swap",
+    "logotype": "IBM Plex Sans, sans-serif",
+    "headings": "IBM Plex Sans, sans-serif",
+    "bodytext": "IBM Plex Sans, sans-serif",
+    "monospace": "JetBrains Mono, monospace"
+  },
+  "textOpacity": {
+    "primary": 0.87,
+    "secondary": 0.6,
+    "muted": 0.38
+  },
+  "logo": "default"
+}

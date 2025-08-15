@@ -1,0 +1,48 @@
+{
+  "id": "hoopy-froods",
+  "name": "Hoopy Froods Galactic",
+  "description": "Hitchhiker's Guide terminology - cosmic absurdity meets practical wisdom",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "vocabulary",
+  "vocabulary": {
+    "tabs": {
+      "dashboard": "Guide Control",
+      "agents": "Researchers",
+      "knowledge": "The Guide", 
+      "shifts": "Expeditions",
+      "mcpTools": "Gadgets",
+      "settings": "Preferences"
+    },
+    "entities": {
+      "agents": "Researchers",
+      "agent": "Researcher", 
+      "users": "Hitchhikers",
+      "user": "Hitchhiker",
+      "knowledgeItems": "entries",
+      "knowledgeEmpty": "No entries found",
+      "toolCalls": "Gadget Uses",
+      "started": "Departed",
+      "actions": "Protocols",
+      "shiftsEmpty": "No expeditions found", 
+      "allAgents": "All Researchers"
+    },
+    "agentStatus": {
+      "candidate": "mostly harmless",
+      "hired": "hoopy frood", 
+      "fired": "vogonized",
+      "retired": "ascended"
+    },
+    "actions": {
+      "addKnowledge": "Add Entry",
+      "addFirstKnowledge": "Start The Guide",
+      "runTool": "Use Gadget",
+      "executeTool": "Deploy Tool", 
+      "callTool": "Activate Device"
+    },
+    "descriptions": {
+      "knowledgeEmptyDescription": "Begin documenting the universe's absurdities for fellow hitchhikers!",
+      "shiftsDescription": "Research expeditions with gadget usage tracking"
+    }
+  }
+}

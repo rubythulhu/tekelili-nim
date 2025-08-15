@@ -1,0 +1,48 @@
+{
+  "id": "zerospace-parody",
+  "name": "Zerospace Gaming Culture",
+  "description": "Gaming culture terminology - enthusiastic internet energy meets professional development",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "vocabulary",
+  "vocabulary": {
+    "tabs": {
+      "dashboard": "Main Hub",
+      "agents": "Players",
+      "knowledge": "Wiki",
+      "shifts": "Sessions",
+      "mcpTools": "Power-ups",
+      "settings": "Options"
+    },
+    "entities": {
+      "agents": "Players",
+      "agent": "Player",
+      "users": "Gamers",
+      "user": "Gamer",
+      "knowledgeItems": "wiki entries",
+      "knowledgeEmpty": "No entries found",
+      "toolCalls": "Power-up Uses",
+      "started": "Spawned",
+      "actions": "Moves",
+      "shiftsEmpty": "No sessions found",
+      "allAgents": "All Players"
+    },
+    "agentStatus": {
+      "candidate": "noob",
+      "hired": "active player",
+      "fired": "banned",
+      "retired": "legend"
+    },
+    "actions": {
+      "addKnowledge": "Add Wiki Entry",
+      "addFirstKnowledge": "Create First Entry",
+      "runTool": "Use Power-up",
+      "executeTool": "Activate Skill",
+      "callTool": "Cast Ability"
+    },
+    "descriptions": {
+      "knowledgeEmptyDescription": "Start building the community wiki with your gaming wisdom!",
+      "shiftsDescription": "Gaming sessions with power-up usage tracking"
+    }
+  }
+}

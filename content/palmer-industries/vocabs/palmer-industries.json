@@ -1,0 +1,48 @@
+{
+  "id": "palmer-industries",
+  "name": "Palmer Industries Dystopian",
+  "description": "Philip K. Dick corporate terminology - paranoid professionalism meets existential uncertainty",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "vocabulary",
+  "vocabulary": {
+    "tabs": {
+      "dashboard": "Control Grid",
+      "agents": "Employees",
+      "knowledge": "Corporate Files",
+      "shifts": "Work Sessions",
+      "mcpTools": "Corporate Tools",
+      "settings": "System Config"
+    },
+    "entities": {
+      "agents": "Employees",
+      "agent": "Employee",
+      "users": "Personnel",
+      "user": "Personnel",
+      "knowledgeItems": "corporate files",
+      "knowledgeEmpty": "No files found",
+      "toolCalls": "Tool Executions",
+      "started": "Activated",
+      "actions": "Operations",
+      "shiftsEmpty": "No sessions found",
+      "allAgents": "All Employees"
+    },
+    "agentStatus": {
+      "candidate": "under evaluation",
+      "hired": "authenticated",
+      "fired": "terminated",
+      "retired": "deactivated"
+    },
+    "actions": {
+      "addKnowledge": "File Report",
+      "addFirstKnowledge": "Create Initial File",
+      "runTool": "Execute Tool",
+      "executeTool": "Deploy System",
+      "callTool": "Activate Protocol"
+    },
+    "descriptions": {
+      "knowledgeEmptyDescription": "Begin documenting corporate procedures and employee experiences!",
+      "shiftsDescription": "Employee work sessions with corporate tool tracking"
+    }
+  }
+}

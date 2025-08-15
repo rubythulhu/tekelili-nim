@@ -1,0 +1,29 @@
+{
+  "id": "zerospace-parody",
+  "name": "Zerospace Gaming Culture",
+  "description": "Gaming culture theme - enthusiastic internet energy meets professional development",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "web-theme",
+  "colors": {
+    "primary": "#e91e63",
+    "secondary": "#9c27b0",
+    "accent": "#00e5ff",
+    "secondaryAccent": "#76ff03",
+    "background": "#121212",
+    "foreground": "#ffffff"
+  },
+  "fonts": {
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Poppins:wght@300;400;500;600&display=swap",
+    "logotype": "Poppins, sans-serif",
+    "headings": "Poppins, sans-serif",
+    "bodytext": "Poppins, sans-serif",
+    "monospace": "Fira Code, monospace"
+  },
+  "textOpacity": {
+    "primary": 1.0,
+    "secondary": 0.8,
+    "muted": 0.6
+  },
+  "logo": "default"
+}

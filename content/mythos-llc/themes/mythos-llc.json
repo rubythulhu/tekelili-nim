@@ -1,0 +1,29 @@
+{
+  "id": "mythos-llc",
+  "name": "Mythos LLC Corporate Horror",
+  "description": "Professional cosmic horror theme - ancient entities in business casual",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "web-theme",
+  "colors": {
+    "primary": "#1a0d26",
+    "secondary": "#2d1b3d",
+    "accent": "#7c4dff",
+    "secondaryAccent": "#00e676",
+    "background": "#0a0612",
+    "foreground": "#e8e3f0"
+  },
+  "fonts": {
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap",
+    "logotype": "Inter, sans-serif",
+    "headings": "Inter, sans-serif", 
+    "bodytext": "Inter, sans-serif",
+    "monospace": "Source Code Pro, monospace"
+  },
+  "textOpacity": {
+    "primary": 0.9,
+    "secondary": 0.7,
+    "muted": 0.5
+  },
+  "logo": "default"
+}

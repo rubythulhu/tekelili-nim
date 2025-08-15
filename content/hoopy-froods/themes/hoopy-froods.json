@@ -1,0 +1,29 @@
+{
+  "id": "hoopy-froods",
+  "name": "Hoopy Froods Galactic",
+  "description": "Hitchhiker's Guide theme - cosmic absurdity meets practical wisdom",
+  "author": "Ruby <ruby@tekelili.dev>",
+  "version": "1.0.0",
+  "type": "web-theme",
+  "colors": {
+    "primary": "#42a5f5",
+    "secondary": "#66bb6a", 
+    "accent": "#ffee58",
+    "secondaryAccent": "#ff7043",
+    "background": "#0d1421",
+    "foreground": "#e3f2fd"
+  },
+  "fonts": {
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Roboto:wght@300;400;500&display=swap",
+    "logotype": "Space Mono, monospace",
+    "headings": "Space Mono, monospace",
+    "bodytext": "Roboto, sans-serif", 
+    "monospace": "Space Mono, monospace"
+  },
+  "textOpacity": {
+    "primary": 0.9,
+    "secondary": 0.7,
+    "muted": 0.5
+  },
+  "logo": "default"
+}
