@@ -5,12 +5,13 @@
 ]##
 
 import asyncdispatch
-import ../mcp, ../mcp/stdio
+import ../mcp
+import mcp/transport
 
 proc stdioCommand*(srcidxMode: string = "embedded", verbose: bool = false): Future[void] {.async.} =
   echo "🎭 Starting Tekelili Stdio MCP Server..."
   
-  let transport = newTekeliliStdioTransport()
+  let transport = newStdioTransport()
   let server = await setup transport
   
   # Now that handle* is exported, we can serve properly

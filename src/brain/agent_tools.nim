@@ -4,7 +4,7 @@
 ## Provides interdimensional access to the agent archives
 
 import std/[asyncdispatch, json, tables, strutils]
-import mcp/protocol/mcp
+import mcp/protocol
 import discovery
 
 proc createListAgentsTool*(): Tool =

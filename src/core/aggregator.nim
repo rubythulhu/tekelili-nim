@@ -6,7 +6,7 @@
 ]##
 
 import asyncdispatch, json, osproc, streams, strutils, tables, times
-import mcp/protocol/mcp
+import mcp/protocol
 
 type
   ExternalServer* = ref object

@@ -6,7 +6,7 @@
 ]##
 
 import asyncdispatch, json, tables, times, strutils
-import mcp/protocol/mcp
+import mcp/protocol
 import code_search
 import ../brain/agent_tools
 import aggregator

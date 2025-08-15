@@ -8,7 +8,7 @@
 
 import asyncdispatch, json, strutils, os
 import ../core/tools
-import mcp/protocol/mcp
+import mcp/protocol
 
 proc toolListCommand*(srcidxMode: string = "embedded") {.async.} =
   ## Implements `tekelili tool list` command

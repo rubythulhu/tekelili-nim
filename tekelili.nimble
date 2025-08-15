@@ -9,6 +9,9 @@ bin           = @["tekelili"]
 # Dependencies
 requires "nim >= 2.0.0"
 requires "asyncpg >= 0.13.0"
+requires "parsetoml"
+requires "mustache"
+requires "yaml"
 
 # Local dependencies
 # MCP protocol implementation now embedded in src/mcp/protocol/

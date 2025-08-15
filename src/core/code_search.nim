@@ -7,7 +7,7 @@
 
 import asyncdispatch, json, strutils, os, times, sequtils
 import db_connector/db_sqlite
-import mcp/protocol/mcp
+import mcp/protocol
 
 type
   CodeSearchIndex* = ref object

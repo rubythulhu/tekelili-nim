@@ -8,7 +8,7 @@
 
 import asyncdispatch, json, strutils, os
 import ../core/tools
-import mcp/protocol/mcp
+import mcp/protocol
 
 proc promptListCommand*(srcidxMode: string = "embedded") {.async.} =
   ## Implements `tekelili prompt list` command

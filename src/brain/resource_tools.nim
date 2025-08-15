@@ -3,7 +3,7 @@
 ## Integrates brain content with MCP resource system
 
 import std/[asyncdispatch, options, strutils, json, sequtils]
-import mcp/protocol/src/mcp/server
+import mcp/server
 import brain, resources, factory
 
 # Global brain instance for resource handlers
