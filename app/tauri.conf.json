@@ -1,0 +1,32 @@
+{
+  "productName": "Tekelili",
+  "version": "0.1.0",
+  "identifier": "com.tekelili.desktop",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "devUrl": "http://localhost:24608",
+    "frontendDist": "../packages/webui/dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Tekelili Agent Platform",
+        "width": 1200,
+        "height": 800,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "minWidth": 800,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": false
+  },
+  "plugins": {}
+}

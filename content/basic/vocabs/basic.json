@@ -1,0 +1,35 @@
+{
+  "name": "Standard Professional Terminology",
+  "description": "Completely standard terminology without creative substitutions - responsible adult choices",
+  "author": "tekelili.mcp+basic@gmail.com",
+  "version": "1.0.0",
+  "substitutions": {
+    "agents": "agents",
+    "agent": "agent",
+    "mcpTools": "tools", 
+    "shifts": "shifts",
+    "settings": "settings",
+    "knowledge": "knowledge",
+    "users": "users",
+    "user": "user",
+    "knowledgeItems": "entries",
+    "knowledgeEmpty": "no entries found",
+    "toolCalls": "tool calls",
+    "started": "started",
+    "actions": "actions", 
+    "shiftsEmpty": "no shifts found",
+    "addKnowledge": "add entry",
+    "addFirstKnowledge": "add first entry", 
+    "runTool": "run tool",
+    "executeTool": "execute tool",
+    "callTool": "call tool",
+    "knowledgeEmptyDescription": "start building your knowledge base by adding your first entry!",
+    "shiftsDescription": "agent work shifts with tool call tracking"
+  },
+  "agentStatus": {
+    "candidate": "available",
+    "hired": "active",
+    "fired": "inactive",
+    "retired": "retired"
+  }
+}

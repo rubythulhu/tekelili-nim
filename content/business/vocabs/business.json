@@ -1,0 +1,36 @@
+{
+  "name": "Corporate Buzzword Terminology",
+  "description": "Enterprise buzzword vocabulary for maximum value-add deliverables and stakeholder synergy",
+  "author": "tekelili.mcp+business@gmail.com", 
+  "version": "1.0.0",
+  "substitutions": {
+    "dashboard": "macromanagement",
+    "agents": "assets",
+    "agent": "asset",
+    "mcpTools": "solutions", 
+    "shifts": "synergies",
+    "settings": "admin panel",
+    "knowledge": "knowledge base",
+    "user": "stakeholder",
+    "users": "stakeholders",
+    "knowledgeItems": "deliverables",
+    "knowledgeEmpty": "no deliverables found",
+    "toolCalls": "solutions",
+    "started": "initiated", 
+    "actions": "actions",
+    "shiftsEmpty": "no synergies found",
+    "addKnowledge": "add deliverable",
+    "addFirstKnowledge": "add first deliverable",
+    "runTool": "execute solution",
+    "executeTool": "deploy asset",
+    "callTool": "leverage tool",
+    "knowledgeEmptyDescription": "maximize stakeholder value by creating your first knowledge deliverable!",
+    "shiftsDescription": "asset engagement synergies with solution tracking"
+  },
+  "agentStatus": {
+    "candidate": "pipeline",
+    "hired": "onboarded",
+    "fired": "rightsized", 
+    "retired": "transitioned"
+  }
+}

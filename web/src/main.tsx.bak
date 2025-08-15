@@ -1,0 +1,57 @@
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { SidebarProvider } from '@/components/ui/sidebar'
+import { AppSidebar } from '@/components/app-sidebar'
+import { TekeliliDashboard } from '@/components/tekelili-dashboard'
+import { PreferencesPage } from '@/components/preferences-page'
+import './globals.css'
+import { initializeTheme, ensureDarkMode } from './lib/theme-integration'
+
+// Initialize theme system
+initializeTheme()
+ensureDarkMode()
+
+// Create a new query client instance
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 1000 * 60 * 5, // 5 minutes
+    },
+  },
+})
+
+// Simple route detection based on current URL path
+function getPageComponent() {
+  const path = window.location.pathname
+  
+  switch (path) {
+    case '/settings':
+      return <PreferencesPage />
+    case '/dashboard':
+    case '/':
+    default:
+      return <TekeliliDashboard />
+  }
+}
+
+function App() {
+  return (
+    <SidebarProvider>
+      <AppSidebar />
+      <main className="flex-1">
+        {getPageComponent()}
+      </main>
+    </SidebarProvider>
+  )
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <QueryClientProvider client={queryClient}>
+      <App />
+      <ReactQueryDevtools initialIsOpen={false} />
+    </QueryClientProvider>
+  </React.StrictMode>,
+)

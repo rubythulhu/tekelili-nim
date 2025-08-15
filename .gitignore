@@ -1,0 +1,175 @@
+# Build artifacts
+dist/
+build/
+
+# Nim build artifacts  
+nim/*/build/
+nim/*/dist/
+nim/*/bin/
+nim/*/src/benchmark_*
+nim/*/src/test_*
+nim/*/src/srcidx_*
+nim/*/src/simple_mcp
+nim/*/src/text_search
+nim/*/src/tfidf
+nim/*/src/tekelili_*
+nim/srcidx_release
+!nim/*/src/*.nim
+!nim/*/src/*.nims
+
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+*.lcov
+
+# nyc test coverage
+.nyc_output
+
+# Dependency directories
+node_modules/
+jspm_packages/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# TypeScript compiled output (packages build artifacts)
+packages/*/dist/
+packages/*/build/
+packages/*/*.js
+packages/*/*.js.map
+packages/*/*.d.ts
+!packages/*/src/**/*.js
+!packages/*/scripts/**/*.js
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Microbundle cache
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+.env.test
+
+# parcel-bundler cache (https://parceljs.org/)
+.cache
+.parcel-cache
+
+# Next.js build output
+.next
+out
+
+# Nuxt.js build / generate output
+.nuxt
+dist
+
+# Gatsby files
+.cache/
+public
+
+# Storybook build outputs
+.out
+.storybook-out
+
+# Temporary folders
+tmp/
+temp/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Database files (development)
+*.db
+*.sqlite
+*.sqlite3
+
+# MCP server logs
+server.log
+dev.log
+test.log
+*.log
+
+# Test output
+bundle_output.json
+bundle_test_output.json
+bundle-test.log
+
+# KeyDB cache test files
+.keydb-test*
+keydb-test*
+
+# Redis dump files
+dump.rdb
+
+/*HANDOFF*.md
+/*handoff*.md
+/*debug*
+/test-*.js
+/test-*.sh
+/test-*.json
+
+# Development error logs
+.tekelili/dev-errors.json
+
+# Local user configuration (personal settings, not committed)
+.tekelili/tekelili.local.toml
+
+/CLAUDE.local.md
+
+# Nim Atlas dependencies
+deps/

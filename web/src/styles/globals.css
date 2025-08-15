@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Map server theme variables to shadcn variables with tekelili fallbacks */
+    --background: var(--color-background-hsl, 265 92% 4%);         /* fallback to tekelili void black */
+    --foreground: var(--color-foreground-hsl, 0 0% 87%);           /* fallback to tekelili spectral white */
+    --card: var(--color-secondary-hsl, 167 95% 38%);              /* fallback to tekelili mystic teal */
+    --card-foreground: var(--color-foreground-hsl, 0 0% 87%);     /* fallback to tekelili spectral white */
+    --popover: var(--color-background-hsl, 265 92% 6%);           /* fallback to slightly lighter void */
+    --popover-foreground: var(--color-foreground-hsl, 0 0% 87%);  /* fallback to tekelili spectral white */
+
+    /* Theme Colors */
+    --primary: var(--color-primary-hsl, 284 91% 39%);             /* fallback to tekelili cosmic purple */
+    --primary-foreground: var(--color-foreground-hsl, 0 0% 100%); /* fallback to pure white */
+    --secondary: var(--color-secondary-hsl, 167 95% 38%);         /* fallback to tekelili mystic teal */
+    --secondary-foreground: var(--color-background-hsl, 265 92% 4%); /* fallback to tekelili void black */
+    --accent: var(--color-secondary-accent-hsl, 47 81% 63%);      /* fallback to tekelili forbidden gold */
+    --accent-foreground: var(--color-foreground-hsl, 0 0% 100%);  /* fallback to pure white */
+
+    /* UI Chrome */
+    --muted: 265 20% 15%;             /* muted version of void */
+    --muted-foreground: 0 0% 60%;     /* muted spectral */
+    --destructive: 0 84% 60%;         /* error red */
+    --destructive-foreground: 0 0% 100%; /* pure white */
+    --border: var(--color-secondary-hsl, 167 95% 38%);            /* fallback to tekelili mystic teal borders */
+    --input: 265 20% 15%;             /* dark input bg */
+    --ring: var(--color-primary-hsl, 284 91% 39%);               /* fallback to tekelili primary focus ring */
+    --radius: 0.5rem;
+
+    /* Additional shadcn variables */
+    --chart-1: 284 91% 39%;           /* primary */
+    --chart-2: 167 95% 38%;           /* secondary */
+    --chart-3: 47 81% 63%;            /* accent */
+    --chart-4: 265 20% 40%;           /* muted variant */
+    --chart-5: 0 84% 60%;             /* destructive */
+
+    /* Sidebar - Darker cosmic theme */
+    --sidebar-background: 265 92% 3%;    /* deeper void */
+    --sidebar-foreground: 0 0% 80%;      /* dimmer spectral */
+    --sidebar-primary: 284 91% 39%;      /* cosmic purple */
+    --sidebar-primary-foreground: 0 0% 100%; /* pure white */
+    --sidebar-accent: 265 20% 12%;       /* subtle accent bg */
+    --sidebar-accent-foreground: 0 0% 87%; /* spectral white */
+    --sidebar-border: var(--color-primary-hsl, 284 91% 39%);       /* primary - cosmic purple border */
+    --sidebar-ring: 284 91% 50%;         /* brighter purple ring */
+  }
+
+  /* Bridge with server-generated theme CSS variables */
+  :root[data-theme] {
+    /* Map server theme vars to shadcn vars using HSL format from server */
+    --background: var(--color-background-hsl, 265 92% 4%);
+    --foreground: var(--color-foreground-hsl, 0 0% 87%);
+    --primary: var(--color-primary-hsl, 284 91% 39%);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--color-secondary-hsl, 167 95% 38%);
+    --secondary-foreground: var(--color-background-hsl, 265 92% 4%);
+    --accent: var(--color-accent-hsl, 335 79% 62%);
+    --accent-foreground: 0 0% 100%;
+
+    /* Update card colors to match background */
+    --card: var(--color-secondary-hsl, 265 92% 4%);
+    --card-foreground: var(--color-foreground-hsl, 0 0% 87%);
+    --popover: var(--color-background-hsl, 265 92% 4%);
+    --popover-foreground: var(--color-foreground-hsl, 0 0% 87%);
+
+    /* UI Chrome using server colors */
+    --muted: 265 20% 15%;
+    --muted-foreground: 0 0% 60%;
+    --border: var(--color-secondary-hsl, 167 95% 38%);
+    --input: 265 20% 15%;
+    --ring: var(--color-primary-hsl, 284 91% 39%);
+
+    /* Additional shadcn variables */
+    --chart-1: var(--color-primary-hsl, 284 91% 39%);
+    --chart-2: var(--color-secondary-hsl, 167 95% 38%);
+    --chart-3: var(--color-accent-hsl, 335 79% 62%);
+    --chart-4: 265 20% 40%;
+    --chart-5: 0 84% 60%;
+
+    /* Sidebar colors */
+    --sidebar-background: 265 92% 3%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: var(--color-primary-hsl, 284 91% 39%);
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 265 20% 12%;
+    --sidebar-accent-foreground: 0 0% 87%;
+    --sidebar-border: var(--color-primary-hsl, 284 91% 39%);
+    --sidebar-ring: var(--color-primary-hsl, 284 91% 39%);
+  }
+
+  /* Tekelili theme body class for additional overrides */
+  body.theme-tekelili {
+    font-family: var(--font-bodytext, 'Nunito', system-ui, sans-serif);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-logotype, 'Nixie One', serif) !important;
+  }
+
+  /* Custom logotype class */
+  .logotype {
+    font-size: 3rem;
+    line-height: 3.25rem;
+  }
+
+  /* Add cosmic glow effects */
+  body.theme-tekelili .cosmic-glow {
+    box-shadow: 0 0 20px hsla(var(--primary), 0.3);
+  }
+
+  body.theme-tekelili .forbidden-glow {
+    box-shadow: 0 0 15px hsla(var(--accent), 0.4);
+  }
+
+  /* Override sidebar border to use primary color */
+  .group[data-side=left] .group-data-\[side\=left\]\:border-r {
+    border-right-color: hsl(var(--sidebar-border)) !important;
+  }
+
+  .group[data-side=right] .group-data-\[side\=right\]\:border-l {
+    border-left-color: hsl(var(--sidebar-border)) !important;
+  }
+
+  /*
+  TODO: Remove generic dark/light mode support - let themes define their own modes
+
+  .dark {
+    --background: 265 92% 4%;
+    --foreground: 0 0% 87%;
+    --card: 167 95% 38%;
+    --card-foreground: 0 0% 87%;
+    --popover: 265 92% 6%;
+    --popover-foreground: 0 0% 87%;
+    --primary: 284 91% 39%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 167 95% 38%;
+    --secondary-foreground: 265 92% 4%;
+    --accent: 47 81% 63%;
+    --accent-foreground: 0 0% 100%;
+    --muted: 265 20% 15%;
+    --muted-foreground: 0 0% 60%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 167 95% 38%;
+    --input: 265 20% 15%;
+    --ring: 284 91% 39%;
+    --chart-1: 284 91% 39%;
+    --chart-2: 167 95% 38%;
+    --chart-3: 47 81% 63%;
+    --chart-4: 265 20% 40%;
+    --chart-5: 0 84% 60%;
+    --sidebar-background: 265 92% 3%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 284 91% 39%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 265 20% 12%;
+    --sidebar-accent-foreground: 0 0% 87%;
+    --sidebar-border: var(--color-primary-hsl, 284 91% 39%);
+    --sidebar-ring: 284 91% 50%;
+  }
+  */
+}
+
+.bg-card\/35 {
+  background-color: hsl(var(--card) / .35)
+}
+.bg-card\/20 {
+  background-color: hsl(var(--card) / .2)
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

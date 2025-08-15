@@ -1,0 +1,33 @@
+{
+  "name": "Tekelili Cosmic Horror",
+  "description": "Dark cosmic colors with Lovecraftian mysticism - perfect for late-night coding sessions",
+  "author": "tekelili.mcp+tekelili@gmail.com",
+  "version": "1.0.0",
+  "colors": {
+    "primary": "#860bba",
+    "secondary": "#06ba90",
+    "accent": "#ead359",
+    "secondaryAccent": "#eb5792",
+    "background": "#0c0115",
+    "foreground": "#dedede"
+  },
+  "fonts": {
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Nixie+One&family=Nunito:wght@300&family=IBM+Plex+Mono:wght@200;400;700&display=swap",
+    "logotype": "Nixie One, serif",
+    "headings": "Nixie One, serif", 
+    "bodytext": "Nunito, sans-serif",
+    "monospace": "IBM Plex Mono, monospace"
+  },
+  "textOpacity": {
+    "primary": 0.8,
+    "secondary": 0.6,
+    "muted": 0.4
+  },
+  "features": [
+    "Lovecraftian cosmic horror aesthetic",
+    "Dark, mystical color palette",
+    "Cultist and ritual atmosphere",
+    "Forbidden knowledge themes",
+    "Perfect for late-night coding sessions"
+  ]
+}

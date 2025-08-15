@@ -1,0 +1,10 @@
+{
+  "context_servers": {
+    "tekelili-nim": {
+      "source": "custom",
+      "command": "bash",
+      "args": ["/Users/rubiana/work/mcp/tekelili/nim/devmcp.sh"],
+      "env": {}
+    }
+  }
+}

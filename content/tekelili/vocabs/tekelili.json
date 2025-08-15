@@ -1,0 +1,37 @@
+{
+  "name": "Lovecraftian Terminology",
+  "description": "Transform development terms into cosmic horror equivalents - cultists, rituals, and forbidden knowledge",
+  "author": "tekelili.mcp+tekelili@gmail.com",
+  "version": "1.0.0",
+  "substitutions": {
+    "dashboard": "dreamlands",
+    "agents": "cultists",
+    "agent": "cultist", 
+    "knowledge": "necronomicon",
+    "shifts": "rituals",
+    "mcpTools": "incantations",
+    "settings": "sanctum",
+    "users": "eldritch",
+    "user": "eldritch",
+    "knowledgeItems": "chapters",
+    "knowledgeEmpty": "no chapters found",
+    "toolCalls": "incantations",
+    "started": "summoned",
+    "actions": "actions",
+    "shiftsEmpty": "no rituals found",
+    "allAgents": "all cultists",
+    "addKnowledge": "add chapter",
+    "addFirstKnowledge": "add first chapter",
+    "runTool": "cast incantation",
+    "executeTool": "invoke ritual", 
+    "callTool": "summon power",
+    "knowledgeEmptyDescription": "begin inscribing forbidden knowledge into the necronomicon!",
+    "shiftsDescription": "cultist summoning rituals with incantation tracking"
+  },
+  "agentStatus": {
+    "candidate": "uninitiated",
+    "hired": "awakened", 
+    "fired": "sacrificed",
+    "retired": "ascended"
+  }
+}

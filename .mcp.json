@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "tekelili-dev": {
+      "type": "http",
+      "url": "http://localhost:24608/mcp"
+    },
+    "tekelili-nim": {
+      "type": "http",
+      "url": "http://localhost:24680/mcp"
+    },
+    "postgres": {
+      "command": "postgres-mcp",
+      "args": ["--access-mode=unrestricted"],
+      "env": {
+        "DATABASE_URI": "postgresql://localhost:5432/tekelili-dev"
+      }
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Professional",
+  "description": "Clean, professional theme suitable for enterprise environments with standard terminology",
+  "author": "tekelili.mcp+basic@gmail.com",
+  "version": "1.0.0", 
+  "colors": {
+    "primary": "#1e3a8a",
+    "secondary": "#3b82f6",
+    "accent": "#60a5fa",
+    "secondaryAccent": "#e5e7eb",
+    "background": "#f8fafc", 
+    "foreground": "#1f2937"
+  },
+  "fonts": {
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@400;500&family=Source+Sans+Pro:wght@400;600&family=Source+Code+Pro:wght@400;500&display=swap",
+    "logotype": "Roboto, sans-serif",
+    "headings": "Open Sans, sans-serif",
+    "bodytext": "Source Sans Pro, sans-serif",
+    "monospace": "Source Code Pro, monospace"
+  },
+  "features": [
+    "WCAG 2.1 AA color contrast compliance",
+    "Professional terminology suitable for business contexts", 
+    "Clean, minimal aesthetic",
+    "No cosmic horror references (unfortunately)",
+    "No snarky corporate buzzwords (sadly)"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Corporate Synergy",
+  "description": "Professional enterprise theme for maximum value-add deliverables and boardroom presentations",
+  "author": "tekelili.mcp+business@gmail.com",
+  "version": "1.0.0",
+  "colors": {
+    "primary": "#2563eb",
+    "secondary": "#059669", 
+    "accent": "#dc2626",
+    "secondaryAccent": "#f59e0b",
+    "background": "#f8fafc",
+    "foreground": "#1e293b"
+  },
+  "fonts": {
+    "googleFonts": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap",
+    "logotype": "Inter, sans-serif",
+    "headings": "Inter, sans-serif",
+    "bodytext": "Inter, sans-serif", 
+    "monospace": "JetBrains Mono, monospace"
+  },
+  "textOpacity": {
+    "primary": 0.9,
+    "secondary": 0.7,
+    "muted": 0.5
+  },
+  "features": [
+    "Corporate buzzword terminology",
+    "Professional business language",
+    "Asset and synergy metaphors", 
+    "Enterprise-grade vocabulary",
+    "Perfect for boardroom presentations"
+  ]
+}
