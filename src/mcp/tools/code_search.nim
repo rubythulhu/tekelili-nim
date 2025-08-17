@@ -4,7 +4,7 @@
   Clean, type-safe MCP tools for git-aware code search and indexing.
 ]##
 
-import asyncdispatch, json, strutils, streams, os, times, db_connector/db_sqlite
+import asyncdispatch, json, strutils, streams, os, times, db_connector/db_sqlite, sequtils
 import ia
 import ../../git/repository
 
@@ -262,7 +262,7 @@ proc searchCode(index: CodeSearchIndex, query: string, limit: int): Future[JsonN
     FROM files f
     JOIN term_frequencies tf ON f.id = tf.file_id
     JOIN search_terms st ON tf.term_id = st.id
-    WHERE st.term IN (""" & queryTerms.map(proc(t: string): string = "?").join(",") & """)
+    WHERE st.term IN (""" & queryTerms.mapIt("?").join(",") & """)
     GROUP BY f.id
     ORDER BY relevance_score DESC
     LIMIT ?
