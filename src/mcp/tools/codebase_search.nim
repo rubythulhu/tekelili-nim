@@ -294,7 +294,7 @@ proc searchCode(index: CodeSearchIndex, query: string, limit: int): Future[JsonN
     "backend": "git-sqlite"
   }
 
-proc setupCodeSearchTools*(sv: McpServer, repoPath: string = ".") =
+proc setupCodebaseSearchTools*(sv: McpServer, repoPath: string = ".") =
   ## Register git-powered code search tools
   
   sv.tool "search_code", "Search code in git repository with full content":

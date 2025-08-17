@@ -225,6 +225,23 @@ type
   # Main brain interface
   Brain* = ref object of RootObj
 
+# JSON serialization for distinct types  
+proc `%`*(id: PackId): JsonNode = %(string(id))
+proc `%`*(id: ContentId): JsonNode = %(string(id))
+proc `%`*(id: AgentId): JsonNode = %(string(id))
+proc `%`*(id: ScenarioId): JsonNode = %(string(id))
+proc `%`*(id: ExpertiseId): JsonNode = %(string(id))
+proc `%`*(id: ThemeId): JsonNode = %(string(id))
+proc `%`*(id: VocabId): JsonNode = %(string(id))
+proc `%`*(id: DevelopmentId): JsonNode = %(string(id))
+proc `%`*(id: KnowledgePackId): JsonNode = %(string(id))
+proc `%`*(id: KnowledgeId): JsonNode = %(string(id))
+proc `%`*(id: ShiftId): JsonNode = %(string(id))
+proc `%`*(id: HumanId): JsonNode = %(string(id))
+
+# DateTime serialization (to ISO string)
+proc `%`*(dt: DateTime): JsonNode = %($dt)
+
 # Core brain operations
 method init*(brain: Brain): Future[void] {.async, base.} =
   raise newException(CatchableError, "init not implemented")
