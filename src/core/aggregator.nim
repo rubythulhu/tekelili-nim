@@ -6,9 +6,17 @@
 ]##
 
 import asyncdispatch, json, osproc, streams, strutils, tables, times
-import mcp/protocol
+# import mcp/protocol  # TODO: Update aggregator to use new MCP architecture
 
 type
+  # Temporary types to make aggregator compile - TODO: Update to new MCP architecture
+  Tool* = object
+    name*: string
+    description*: string
+  
+  ToolRegistry* = object
+    tools*: Table[string, Tool]
+  
   ExternalServer* = ref object
     name: string
     command: string
@@ -22,6 +30,10 @@ type
   McpAggregator* = ref object
     servers: Table[string, ExternalServer]
     registry: ToolRegistry
+
+# Temporary constructors
+proc newToolRegistry*(): ToolRegistry =
+  result.tools = initTable[string, Tool]()
 
 proc newMcpAggregator*(): McpAggregator =
   result = McpAggregator()

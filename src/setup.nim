@@ -5,7 +5,7 @@
 ]##
 
 import asyncdispatch
-import ../../ia/src/ia
+import ia
 import mcp/setup
 
 proc setupTekelili*(name: string = "tekelili", version: string = "0.1.0", 

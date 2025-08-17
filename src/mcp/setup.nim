@@ -5,7 +5,7 @@
 ]##
 
 import asyncdispatch, json
-import ../../../ia/src/ia
+import ia
 import tools/agents, tools/code_search
 import resources/resource_tools
 

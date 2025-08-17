@@ -5,7 +5,7 @@
 ]##
 
 import asyncdispatch, json, strutils, options
-import ../../../../ia/src/ia
+import ia
 import ../../brain/brain, ../../brain/resources
 import ../../brain/factory
 

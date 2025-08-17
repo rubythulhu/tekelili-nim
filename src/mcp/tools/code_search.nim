@@ -5,7 +5,7 @@
 ]##
 
 import asyncdispatch, json, strutils, streams, os, times, db_connector/db_sqlite
-import ../../../../ia/src/ia
+import ia
 import ../../git/repository
 
 # Type definitions for code search tools

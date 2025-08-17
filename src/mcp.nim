@@ -5,7 +5,7 @@
 ]##
 
 import asyncdispatch
-import ../../ia/src/ia
+import ia
 import setup
 
 # Re-export what the commands need

@@ -6,10 +6,26 @@
 ]##
 
 import asyncdispatch, json, tables, times, strutils
-import mcp/protocol
-import code_search
-import agent_tools
-import aggregator
+# import mcp/protocol  # TODO: Update commands to use new MCP architecture
+# import code_search    # TODO: Use new code search in src/mcp/tools/
+# import agent_tools    # TODO: Use new agents in src/mcp/tools/
+# import aggregator  # TODO: Update to work with new MCP architecture
+
+# Temporary type stubs for compatibility - TODO: Update to new MCP architecture
+type
+  Tool* = object
+    name*: string
+    description*: string
+  
+  ToolRegistry* = object
+    tools*: Table[string, Tool]
+
+proc newToolRegistry*(): ToolRegistry =
+  result.tools = initTable[string, Tool]()
+
+proc newTool*(name: string, description: string): Tool =
+  result.name = name
+  result.description = description
 
 # =============================================================================
 # CORE PROMPTS REGISTRY

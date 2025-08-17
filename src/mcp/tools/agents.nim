@@ -5,7 +5,7 @@
 ]##
 
 import asyncdispatch, json, strutils, tables
-import ../../../../ia/src/ia
+import ia
 import ../../brain/discovery
 
 # Type definitions for agent tools
