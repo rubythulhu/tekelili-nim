@@ -480,6 +480,50 @@ method searchDevelopments*(brain: PgBrain, query: string, agentId: Option[AgentI
       updatedAt: parseTimestamp(row[11])
     ))
 
+# Continuation Token methods
+method createContinuationToken*(brain: PgBrain, token: ContinuationToken): Future[void] {.async, gcsafe.} =
+  brain.db.exec(sql"""
+    INSERT INTO continuation_tokens 
+    (token, content_id, content_type, param_prompts, human_id, metadata, expires_at)
+    VALUES ($1, $2, $3, $4, $5, $6, $7)
+  """, token.token, token.contentId, token.contentType, $token.paramPrompts,
+       token.humanId.get(""), $token.metadata, token.expiresAt)
+
+method getContinuationToken*(brain: PgBrain, tokenStr: string): Future[Option[ContinuationToken]] {.async, gcsafe.} =
+  try:
+    let rows = brain.db.getAllRows(sql"""
+      SELECT token, content_id, content_type, param_prompts, human_id, metadata, created_at, expires_at
+      FROM continuation_tokens WHERE token = $1
+    """, tokenStr)
+    
+    if rows.len == 0:
+      return none(ContinuationToken)
+    
+    let row = rows[0]
+    let token = ContinuationToken(
+      token: row[0],
+      contentId: row[1],
+      contentType: row[2],
+      paramPrompts: parseJson(row[3]),
+      humanId: if row[4] != "": some(row[4]) else: none(string),
+      metadata: parseJson(row[5]),
+      createdAt: parseTimestamp(row[6]),
+      expiresAt: parseTimestamp(row[7])
+    )
+    
+    return some(token)
+  except DbError:
+    return none(ContinuationToken)
+
+method deleteContinuationToken*(brain: PgBrain, tokenStr: string): Future[void] {.async, gcsafe.} =
+  brain.db.exec(sql"DELETE FROM continuation_tokens WHERE token = $1", tokenStr)
+
+method cleanupExpiredTokens*(brain: PgBrain): Future[int] {.async, gcsafe.} =
+  let deletedCount = brain.db.execAffectedRows(sql"""
+    DELETE FROM continuation_tokens WHERE expires_at < NOW()
+  """)
+  return deletedCount
+
 # Factory function
 proc createBrain*(): Future[Brain] {.async.} =
   let brain = newPgBrain()

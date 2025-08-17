@@ -137,6 +137,17 @@ type
     ksOutdated = "outdated"
     ksDeleted = "deleted"
 
+  # Continuation Token System
+  ContinuationToken* = object
+    token*: string               # Primary key - 16 char random string
+    contentId*: string          # pack:item format
+    contentType*: string        # "agent" or "scenario"
+    paramPrompts*: JsonNode     # parameter prompts for AI to fill
+    createdAt*: DateTime
+    expiresAt*: DateTime
+    humanId*: Option[string]    # human who initiated the sign-in
+    metadata*: JsonNode         # flexible continuation data
+
   KnowledgePack* = object
     packId*: KnowledgePackId
     name*: string
@@ -361,6 +372,20 @@ method getHuman*(brain: Brain, humanId: HumanId): Future[Option[Human]] {.async,
 
 method listHumans*(brain: Brain, limit: int = 50): Future[seq[Human]] {.async, base.} =
   raise newException(CatchableError, "listHumans not implemented")
+
+# Continuation Token methods
+method createContinuationToken*(brain: Brain, token: ContinuationToken): Future[void] {.async, base, gcsafe.} =
+  raise newException(CatchableError, "createContinuationToken not implemented")
+
+method getContinuationToken*(brain: Brain, token: string): Future[Option[ContinuationToken]] {.async, base, gcsafe.} =
+  raise newException(CatchableError, "getContinuationToken not implemented")
+
+method deleteContinuationToken*(brain: Brain, token: string): Future[void] {.async, base, gcsafe.} =
+  raise newException(CatchableError, "deleteContinuationToken not implemented")
+
+method cleanupExpiredTokens*(brain: Brain): Future[int] {.async, base, gcsafe.} =
+  ## Clean up expired continuation tokens, returns count deleted
+  raise newException(CatchableError, "cleanupExpiredTokens not implemented")
 
 # Utility converters for distinct types
 proc `$`*(id: ContentId): string = string(id)

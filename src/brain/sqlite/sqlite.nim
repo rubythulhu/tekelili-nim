@@ -253,6 +253,50 @@ method listAgents*(brain: SqliteBrain, packId: Option[PackId] = none(PackId)): F
     
     result.add(content.toAgent())
 
+# Continuation Token methods
+method createContinuationToken*(brain: SqliteBrain, token: ContinuationToken): Future[void] {.async, gcsafe.} =
+  brain.db.exec(sql"""
+    INSERT INTO continuation_tokens 
+    (token, content_id, content_type, param_prompts, human_id, metadata, expires_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  """, token.token, token.contentId, token.contentType, $token.paramPrompts,
+       token.humanId.get(""), $token.metadata, token.expiresAt.format("yyyy-MM-dd HH:mm:ss"))
+
+method getContinuationToken*(brain: SqliteBrain, tokenStr: string): Future[Option[ContinuationToken]] {.async, gcsafe.} =
+  try:
+    let row = brain.db.getRow(sql"""
+      SELECT token, content_id, content_type, param_prompts, human_id, metadata, created_at, expires_at
+      FROM continuation_tokens WHERE token = ?
+    """, tokenStr)
+    
+    if row[0] == "":  # No result found
+      return none(ContinuationToken)
+    
+    let token = ContinuationToken(
+      token: row[0],
+      contentId: row[1],
+      contentType: row[2],
+      paramPrompts: parseJson(row[3]),
+      humanId: if row[4] != "": some(row[4]) else: none(string),
+      metadata: parseJson(row[5]),
+      createdAt: times.parse(row[6], "yyyy-MM-dd HH:mm:ss"),
+      expiresAt: times.parse(row[7], "yyyy-MM-dd HH:mm:ss")
+    )
+    
+    return some(token)
+  except DbError:
+    return none(ContinuationToken)
+
+method deleteContinuationToken*(brain: SqliteBrain, tokenStr: string): Future[void] {.async, gcsafe.} =
+  brain.db.exec(sql"DELETE FROM continuation_tokens WHERE token = ?", tokenStr)
+
+method cleanupExpiredTokens*(brain: SqliteBrain): Future[int] {.async, gcsafe.} =
+  let now = times.now().format("yyyy-MM-dd HH:mm:ss")
+  let deletedCount = brain.db.execAffectedRows(sql"""
+    DELETE FROM continuation_tokens WHERE expires_at < ?
+  """, now)
+  return deletedCount
+
 # Factory function
 proc createSqliteBrain*(dbPath: string = "tekelili-brain.db"): Future[Brain] {.async.} =
   let brain = newSqliteBrain(dbPath)

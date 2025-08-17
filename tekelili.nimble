@@ -13,8 +13,8 @@ requires "parsetoml"
 requires "mustache"
 requires "yaml"
 
-# Local dependencies
-# MCP protocol implementation now embedded in src/mcp/protocol/
+# Local dependencies - use path dependencies for development
+# Note: ia and tfidf should be installed via nimble develop first
 
 # Build tasks using organized cache structure
 task build, "Build optimized binary":

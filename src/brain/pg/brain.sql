@@ -222,6 +222,21 @@ CREATE TABLE IF NOT EXISTS humans (
 CREATE INDEX IF NOT EXISTS idx_humans_name ON humans(name);
 CREATE INDEX IF NOT EXISTS idx_humans_email ON humans(email);
 
+-- Continuation tokens for sign-in workflow
+CREATE TABLE IF NOT EXISTS continuation_tokens (
+    token VARCHAR(16) PRIMARY KEY,
+    content_id VARCHAR(255) NOT NULL,
+    content_type VARCHAR(20) NOT NULL CHECK (content_type IN ('agent', 'scenario')),
+    param_prompts JSONB NOT NULL DEFAULT '{}',
+    human_id VARCHAR(255),
+    metadata JSONB DEFAULT '{}',
+    created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+    expires_at TIMESTAMP NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_continuation_tokens_expires_at ON continuation_tokens(expires_at);
+CREATE INDEX IF NOT EXISTS idx_continuation_tokens_content_id ON continuation_tokens(content_id);
+
 -- Function to update updated_at timestamp
 CREATE OR REPLACE FUNCTION update_updated_at_column()
 RETURNS TRIGGER AS $$

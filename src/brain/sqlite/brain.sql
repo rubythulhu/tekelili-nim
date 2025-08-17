@@ -90,6 +90,18 @@ CREATE TABLE IF NOT EXISTS humans (
     updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Continuation tokens for sign-in workflow
+CREATE TABLE IF NOT EXISTS continuation_tokens (
+    token TEXT PRIMARY KEY,
+    content_id TEXT NOT NULL,
+    content_type TEXT NOT NULL CHECK (content_type IN ('agent', 'scenario')),
+    param_prompts TEXT NOT NULL DEFAULT '{}',
+    human_id TEXT,
+    metadata TEXT DEFAULT '{}',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expires_at TEXT NOT NULL
+);
+
 -- Indexes for performance
 CREATE INDEX IF NOT EXISTS idx_content_pack_id ON content(pack_id);
 CREATE INDEX IF NOT EXISTS idx_content_type ON content(content_type);
@@ -117,6 +129,9 @@ CREATE INDEX IF NOT EXISTS idx_shifts_start_time ON shifts(start_time);
 
 CREATE INDEX IF NOT EXISTS idx_humans_name ON humans(name);
 CREATE INDEX IF NOT EXISTS idx_humans_email ON humans(email);
+
+CREATE INDEX IF NOT EXISTS idx_continuation_tokens_expires_at ON continuation_tokens(expires_at);
+CREATE INDEX IF NOT EXISTS idx_continuation_tokens_content_id ON continuation_tokens(content_id);
 
 -- Full-text search using FTS5
 CREATE VIRTUAL TABLE IF NOT EXISTS content_fts USING fts5(

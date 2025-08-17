@@ -8,7 +8,7 @@
 import asyncdispatch, json, tables, times, strutils
 import mcp/protocol
 import code_search
-import ../brain/agent_tools
+import agent_tools
 import aggregator
 
 # =============================================================================
@@ -17,6 +17,32 @@ import aggregator
 
 proc getSamplePrompts*(): JsonNode =
   return %*{
+    "sign-in": {
+      "name": "sign-in",
+      "title": "Agent Sign-In",
+      "description": "Sign in as an agent character. Provide agent name/id for fuzzy matching, or leave empty for random selection.",
+      "arguments": [
+        {
+          "name": "agent_query",
+          "type": "string",
+          "description": "Agent name or ID to search for (fuzzy matching)",
+          "required": false
+        }
+      ]
+    },
+    "scenario": {
+      "name": "scenario",
+      "title": "Scenario Sign-In",
+      "description": "Sign in to a scenario. Provide scenario name/id for fuzzy matching, or leave empty for random selection.",
+      "arguments": [
+        {
+          "name": "scenario_query",
+          "type": "string",
+          "description": "Scenario name or ID to search for (fuzzy matching)",
+          "required": false
+        }
+      ]
+    },
     "hello": {
       "name": "hello",
       "title": "hello",
@@ -77,10 +103,24 @@ proc getSamplePrompts*(): JsonNode =
     }
   }
 
-proc promptHandler*(name: string, args: JsonNode): Future[JsonNode] {.async.} =
+proc promptHandler*(name: string, args: JsonNode): Future[JsonNode] {.async, gcsafe.} =
   # Generate dynamic prompt content based on the prompt type and arguments
   var promptContent = ""
   case name:
+  of "sign-in":
+    # For now, just return a simple message until we fix the indirect call issue
+    let agentQuery = if args.hasKey("agent_query"): args["agent_query"].getStr() else: ""
+    if agentQuery == "":
+      promptContent = "🎭 **AGENT SIGN-IN** - Random agent selection not yet implemented in prompt mode. Use the agent_sign_in MCP tool instead."
+    else:
+      promptContent = "🎭 **AGENT SIGN-IN** - Searching for agent: '" & agentQuery & "' - Use the agent_sign_in MCP tool instead."
+  of "scenario":
+    # For now, just return a simple message until we fix the indirect call issue
+    let scenarioQuery = if args.hasKey("scenario_query"): args["scenario_query"].getStr() else: ""
+    if scenarioQuery == "":
+      promptContent = "🎬 **SCENARIO SIGN-IN** - Random scenario selection not yet implemented in prompt mode. Use the scenario_sign_in MCP tool instead."
+    else:
+      promptContent = "🎬 **SCENARIO SIGN-IN** - Searching for scenario: '" & scenarioQuery & "' - Use the scenario_sign_in MCP tool instead."
   of "debug":
     # MCP prompt args come as named object: {"language": "...", "urgency": "..."}
     let language = if args.hasKey("language"): args["language"].getStr() else: "your preferred language"
@@ -148,15 +188,17 @@ proc promptHandler*(name: string, args: JsonNode): Future[JsonNode] {.async.} =
 # =============================================================================
 
 proc createPingTool(): Tool =
-  ## Test connectivity tool
+  ## Test connectivity tool - beautiful clean handler
   proc handler(args: JsonNode): Future[JsonNode] {.async, gcsafe.} =
     let message = args{"message"}.getStr("pong")
     let timestamp = now().format("yyyy-MM-dd HH:mm:ss")
     
+    # Return MCP content format
     return %*{
-      "response": message,
-      "timestamp": timestamp,
-      "status": "ok"
+      "content": [{
+        "type": "text",
+        "text": "🏓 " & message & " (timestamp: " & timestamp & ")"
+      }]
     }
   
   return newTool(
@@ -175,51 +217,42 @@ proc createPingTool(): Tool =
     output = %*{
       "type": "object",
       "properties": {
-        "response": {"type": "string"},
-        "timestamp": {"type": "string"},
-        "status": {"type": "string"}
+        "content": {
+          "type": "array",
+          "description": "MCP content response"
+        }
       }
     },
     handler = handler
   )
 
-proc createEchoTool(): Tool =
-  ## Echo back any JSON input
-  proc handler(args: JsonNode): Future[JsonNode] {.async, gcsafe.} =
-    return %*{
-      "echoed": args,
-      "type": "echo_response"
-    }
-  
-  return newTool(
-    name = "echo", 
-    description = "Echo back the input arguments as JSON",
-    input = %*{
-      "type": "object",
-      "description": "Any JSON object will be echoed back"
-    },
-    output = %*{
-      "type": "object",
-      "properties": {
-        "echoed": {"description": "The original input"},
-        "type": {"type": "string", "enum": ["echo_response"]}
-      }
-    },
-    handler = handler
-  )
+# Echo tool removed - it was just for testing
 
 proc createVersionTool(): Tool =
-  ## Get Tekelili version info
+  ## Get Tekelili version info - beautiful clean handler  
   proc handler(args: JsonNode): Future[JsonNode] {.async, gcsafe.} =
-    return %*{
+    let versionInfo = %*{
       "version": "0.1.0",
-      "platform": "nim",
+      "platform": "nim-tekelili",
       "build_date": now().format("yyyy-MM-dd"),
       "components": {
-        "mcpsdk": "0.1.0",
-        "tfidf": "0.1.0", 
-        "srcidx": "0.1.0"
+        "mcp": "2024-11-05",
+        "code_search": "0.1.0",
+        "brain": "0.1.0"
       }
+    }
+    
+    # Return MCP content format
+    return %*{
+      "content": [{
+        "type": "text",
+        "text": "🎭 Tekelili v" & versionInfo["version"].getStr() & 
+                " (" & versionInfo["platform"].getStr() & 
+                ", built " & versionInfo["build_date"].getStr() & ")"
+      }, {
+        "type": "text", 
+        "text": "Components: " & $versionInfo["components"]
+      }]
     }
   
   return newTool(
@@ -233,10 +266,10 @@ proc createVersionTool(): Tool =
     output = %*{
       "type": "object",
       "properties": {
-        "version": {"type": "string"},
-        "platform": {"type": "string"},
-        "build_date": {"type": "string"},
-        "components": {"type": "object"}
+        "content": {
+          "type": "array",
+          "description": "MCP content response"
+        }
       }
     },
     handler = handler
@@ -302,9 +335,8 @@ proc createCoreToolRegistry*(srcidxMode: string = "embedded", indexPath: string 
   ## Creates and populates the core tool registry with all built-in tools
   let registry = newToolRegistry()
   
-  # Register all core tools
+  # Register core tools (removed echo - was just for testing)
   registry.registerTool(createPingTool())
-  registry.registerTool(createEchoTool())
   registry.registerTool(createVersionTool())
   registry.registerTool(createListToolsTool(registry))
   
