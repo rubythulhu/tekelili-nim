@@ -24,7 +24,7 @@ proc serveCommand*(args: seq[string]): Future[void] {.async.} =
       i += 1
   echo "🎭 Starting Tekelili HTTP MCP Server on port ", port
 
-  let transport = newTekeliliHttpTransport(port)
+  let transport = newHttpXTransport(port = port)
   let server = newMcpServer("tekelili", "1.0.0", nil)  # No transport for setup
   
   # Set up all MCP components (tools, resources, prompts)
