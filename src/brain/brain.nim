@@ -250,36 +250,36 @@ method close*(brain: Brain): Future[void] {.async, base.} =
   raise newException(CatchableError, "close not implemented")
 
 # Content pack management
-method upsertContentPack*(brain: Brain, pack: ContentPack): Future[void] {.async, base.} =
+method upsertContentPack*(brain: Brain, pack: ContentPack): Future[void] {.async, base, gcsafe.} =
   raise newException(CatchableError, "upsertContentPack not implemented")
 
-method getContentPack*(brain: Brain, packId: PackId): Future[Option[ContentPack]] {.async, base.} =
+method getContentPack*(brain: Brain, packId: PackId): Future[Option[ContentPack]] {.async, base, gcsafe.} =
   raise newException(CatchableError, "getContentPack not implemented")
 
-method listContentPacks*(brain: Brain): Future[seq[ContentPack]] {.async, base.} =
+method listContentPacks*(brain: Brain): Future[seq[ContentPack]] {.async, base, gcsafe.} =
   raise newException(CatchableError, "listContentPacks not implemented")
 
 # Unified content management
-method upsertContent*(brain: Brain, content: Content): Future[void] {.async, base.} =
+method upsertContent*(brain: Brain, content: Content): Future[void] {.async, base, gcsafe.} =
   raise newException(CatchableError, "upsertContent not implemented")
 
-method getContent*(brain: Brain, contentId: ContentId): Future[Option[Content]] {.async, base.} =
+method getContent*(brain: Brain, contentId: ContentId): Future[Option[Content]] {.async, base, gcsafe.} =
   raise newException(CatchableError, "getContent not implemented")
 
-method searchContent*(brain: Brain, query: string, contentTypes: seq[string] = @[], limit: int = 20): Future[seq[Content]] {.async, base.} =
+method searchContent*(brain: Brain, query: string, contentTypes: seq[string] = @[], limit: int = 20): Future[seq[Content]] {.async, base, gcsafe.} =
   raise newException(CatchableError, "searchContent not implemented")
 
 # Agent management
-method upsertAgent*(brain: Brain, agent: Agent): Future[void] {.async, base.} =
+method upsertAgent*(brain: Brain, agent: Agent): Future[void] {.async, base, gcsafe.} =
   raise newException(CatchableError, "upsertAgent not implemented")
 
-method getAgent*(brain: Brain, contentId: ContentId): Future[Option[Agent]] {.async, base.} =
+method getAgent*(brain: Brain, contentId: ContentId): Future[Option[Agent]] {.async, base, gcsafe.} =
   raise newException(CatchableError, "getAgent not implemented")
   
-method getAgentByAgentId*(brain: Brain, agentId: AgentId): Future[Option[Agent]] {.async, base.} =
+method getAgentByAgentId*(brain: Brain, agentId: AgentId): Future[Option[Agent]] {.async, base, gcsafe.} =
   raise newException(CatchableError, "getAgentByAgentId not implemented")
 
-method listAgents*(brain: Brain, packId: Option[PackId] = none(PackId)): Future[seq[Agent]] {.async, base.} =
+method listAgents*(brain: Brain, packId: Option[PackId] = none(PackId)): Future[seq[Agent]] {.async, base, gcsafe.} =
   raise newException(CatchableError, "listAgents not implemented")
 
 # Scenario management

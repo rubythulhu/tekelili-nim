@@ -9,12 +9,12 @@ import ia
 import mcp/setup
 
 proc setupTekelili*(name: string = "tekelili", version: string = "0.1.0", 
-                   transport: Transport): McpServer =
+                   transport: Transport): Future[McpServer] {.async.} =
   ## Create and configure a complete MCP server with all Tekelili capabilities
   
   let server = newMcpServer(name, version, transport)
   
   # Register all our MCP components
-  setupAllMcp(server)
+  await setupAllMcp(server)
   
   return server

@@ -4,7 +4,9 @@
   No nimterop, no dependencies, just clean C bindings.
 ]##
 
-{.pragma: libgit2, cdecl, dynlib: "libgit2", importc.}
+{.passL: gorge("pkg-config --libs libgit2").}
+{.passL: "-Wl,-rpath,/opt/homebrew/lib".}
+{.pragma: libgit2, cdecl, importc.}
 
 type
   GitIndexTime* = object

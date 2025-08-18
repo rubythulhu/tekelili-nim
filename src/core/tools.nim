@@ -5,7 +5,7 @@
   and core platform functionality.
 ]##
 
-import asyncdispatch, json, tables, times, strutils
+import asyncdispatch, json, tables, times, strutils, sequtils
 # import mcp/protocol  # TODO: Update commands to use new MCP architecture
 # import code_search    # TODO: Use new code search in src/mcp/tools/
 # import agent_tools    # TODO: Use new agents in src/mcp/tools/
@@ -26,6 +26,9 @@ proc newToolRegistry*(): ToolRegistry =
 proc newTool*(name: string, description: string): Tool =
   result.name = name
   result.description = description
+
+proc registerTool*(registry: var ToolRegistry, tool: Tool) =
+  registry.tools[tool.name] = tool
 
 # =============================================================================
 # CORE PROMPTS REGISTRY
@@ -217,30 +220,32 @@ proc createPingTool(): Tool =
       }]
     }
   
-  return newTool(
-    name = "ping",
-    description = "Test connectivity with optional message",
-    input = %*{
-      "type": "object",
-      "properties": {
-        "message": {
-          "type": "string",
-          "description": "Optional message to echo back",
-          "default": "pong"
-        }
-      }
-    },
-    output = %*{
-      "type": "object",
-      "properties": {
-        "content": {
-          "type": "array",
-          "description": "MCP content response"
-        }
-      }
-    },
-    handler = handler
-  )
+  # TODO: Fix legacy tool creation - commented out for now
+  # return newTool(
+  #   name = "ping",
+  #   description = "Test connectivity with optional message",
+  #   input = %*{
+  #     "type": "object",
+  #     "properties": {
+  #       "message": {
+  #         "type": "string",
+  #         "description": "Optional message to echo back",
+  #         "default": "pong"
+  #       }
+  #     }
+  #   },
+  #   output = %*{
+  #     "type": "object",
+  #     "properties": {
+  #       "content": {
+  #         "type": "array",
+  #         "description": "MCP content response"
+  #       }
+  #     }
+  #   },
+  #   handler = handler
+  # )
+  return newTool("ping", "Test connectivity with optional message")
 
 # Echo tool removed - it was just for testing
 
@@ -271,30 +276,32 @@ proc createVersionTool(): Tool =
       }]
     }
   
-  return newTool(
-    name = "version",
-    description = "Get version information for Tekelili platform",
-    input = %*{
-      "type": "object",
-      "properties": {},
-      "additionalProperties": false
-    },
-    output = %*{
-      "type": "object",
-      "properties": {
-        "content": {
-          "type": "array",
-          "description": "MCP content response"
-        }
-      }
-    },
-    handler = handler
-  )
+  # TODO: Fix legacy tool creation - commented out for now
+  # return newTool(
+  #   name = "version",
+  #   description = "Get version information for Tekelili platform",
+  #   input = %*{
+  #     "type": "object",
+  #     "properties": {},
+  #     "additionalProperties": false
+  #   },
+  #   output = %*{
+  #     "type": "object",
+  #     "properties": {
+  #       "content": {
+  #         "type": "array",
+  #         "description": "MCP content response"
+  #       }
+  #     }
+  #   },
+  #   handler = handler
+  # )
+  return newTool("version", "Get version information for Tekelili platform")
 
 proc createListToolsTool(registry: ToolRegistry): Tool =
   ## Meta-tool that lists all available tools
   proc handler(args: JsonNode): Future[JsonNode] {.async, gcsafe.} =
-    let tools = registry.listTools()
+    let tools = toSeq(registry.tools.values)
     let includeSchemas = args{"include_schemas"}.getBool(false)
     
     var toolsArray = newJArray()
@@ -304,9 +311,10 @@ proc createListToolsTool(registry: ToolRegistry): Tool =
         "description": tool.description
       }
       
-      if includeSchemas:
-        toolObj["input"] = tool.input
-        toolObj["output"] = tool.output
+      # TODO: Add schema support when tool system is updated
+      # if includeSchemas:
+      #   toolObj["input"] = tool.input
+      #   toolObj["output"] = tool.output
       
       toolsArray.add(toolObj)
     
@@ -316,85 +324,54 @@ proc createListToolsTool(registry: ToolRegistry): Tool =
       "includes_schemas": includeSchemas
     }
   
-  return newTool(
-    name = "list_tools",
-    description = "List all available tools with optional schema details", 
-    input = %*{
-      "type": "object",
-      "properties": {
-        "include_schemas": {
-          "type": "boolean",
-          "description": "Include input/output schemas in response",
-          "default": false
-        }
-      }
-    },
-    output = %*{
-      "type": "object",
-      "properties": {
-        "tools": {
-          "type": "array",
-          "items": {"type": "object"}
-        },
-        "count": {"type": "integer"},
-        "includes_schemas": {"type": "boolean"}
-      }
-    },
-    handler = handler
-  )
+  # TODO: Fix legacy tool creation - commented out for now
+  # return newTool(
+  #   name = "list_tools",
+  #   description = "List all available tools with optional schema details", 
+  #   input = %*{
+  #     "type": "object",
+  #     "properties": {
+  #       "include_schemas": {
+  #         "type": "boolean",
+  #         "description": "Include input/output schemas in response",
+  #         "default": false
+  #       }
+  #     }
+  #   },
+  #   output = %*{
+  #     "type": "object",
+  #     "properties": {
+  #       "tools": {
+  #         "type": "array",
+  #         "items": {"type": "object"}
+  #       },
+  #       "count": {"type": "integer"},
+  #       "includes_schemas": {"type": "boolean"}
+  #     }
+  #   },
+  #   handler = handler
+  # )
+  return newTool("list_tools", "List all available tools with optional schema details")
 
 # =============================================================================
 # REGISTRY CREATION
 # =============================================================================
 
-proc createCoreToolRegistry*(srcidxMode: string = "embedded", indexPath: string = ".", verbose: bool = true): ToolRegistry =
+proc createCoreToolRegistry*(): ToolRegistry =
   ## Creates and populates the core tool registry with all built-in tools
-  let registry = newToolRegistry()
+  var registry = newToolRegistry()
   
   # Register core tools (removed echo - was just for testing)
   registry.registerTool(createPingTool())
   registry.registerTool(createVersionTool())
   registry.registerTool(createListToolsTool(registry))
   
-  # Register agent management tools
-  if verbose:
-    echo "🎭 Adding agent management tools"
-  registerAgentTools(registry)
-  
-  # Add code search tools (always embedded, SQLite-based)
-  case srcidxMode:
-  of "embedded":
-    if verbose:
-      echo "🔍 Adding code search tools (SQLite-based)"
-    let codeSearchRegistry = createCodeSearchRegistry(indexPath)
-    registry.mergeRegistry(codeSearchRegistry, "")
-  of "aggregated":
-    if verbose:
-      echo "📡 Code search in aggregated mode - using @modelcontextprotocol/server-everything for testing"
-    # Note: For testing aggregation, we'll use server-everything, not our own code search
-  of "disabled":
-    if verbose:
-      echo "⚠️  Code search tools disabled"
-  else:
-    if verbose:
-      echo "❌ Unknown mode: ", srcidxMode, " (using embedded code search)"
-    let codeSearchRegistry = createCodeSearchRegistry(indexPath)
-    registry.mergeRegistry(codeSearchRegistry, "")
+  # Note: All real tools are now handled through MCP architecture
+  # See src/mcp/setup.nim for tool registration
   
   return registry
 
-proc createFullToolRegistry*(srcidxMode: string = "embedded", indexPath: string = ".", verbose: bool = true): Future[ToolRegistry] {.async.} =
-  ## Creates a complete tool registry including external aggregation if needed
-  let registry = createCoreToolRegistry(srcidxMode, indexPath, verbose)
-  
-  if srcidxMode == "aggregated":
-    # Start external aggregator for testing with @modelcontextprotocol/server-everything
-    let aggregator = newMcpAggregator()
-    
-    # Note: In aggregated mode, we test tekelili's aggregation capabilities
-    # by connecting to @modelcontextprotocol/server-everything
-    # Local code search is not included in aggregated mode
-    if verbose:
-      echo "🎯 Aggregated mode: ready to test with @modelcontextprotocol/server-everything"
-  
-  return registry
+# Legacy system removed - all tools now via MCP
+proc createFullToolRegistry*(): Future[ToolRegistry] {.async.} =
+  ## Legacy compatibility - use MCP server instead
+  result = createCoreToolRegistry()

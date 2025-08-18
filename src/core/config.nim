@@ -15,8 +15,7 @@ when not defined(js):
 type
   StorageType* = enum
     stPostgreSQL = "pg"
-    stSQLite = "sqlite" 
-    stGit = "git"
+    stSQLite = "sqlite"
 
   PostgreSQLConfig* = object
     database*: string
@@ -30,26 +29,25 @@ type
     busyTimeout*: int
     enableWAL*: bool
 
-  GitConfig* = object
-    mode*: string  # "bare" or "embedded"
-    path*: string
-    onChange*: Option[string]  # "auto-commit", "auto-stage", "none"
-
   StorageConfig* = object
     storageType*: StorageType
     pg*: Option[PostgreSQLConfig]
     sqlite*: Option[SQLiteConfig]
-    git*: Option[GitConfig]
 
   SearchConfig* = object
     enabled*: bool
     batchSize*: int
     tfIdfPersistence*: bool
 
+  ServerConfig* = object
+    httpPort*: int
+    bindAddress*: string
+
   TekeliliConfig* = object
     rootDir*: Option[string]
     storage*: StorageConfig
     search*: SearchConfig
+    server*: ServerConfig
     tmpdir*: Option[string]
 
 proc getDefaultStorageDirectory*(): string =
@@ -64,7 +62,6 @@ proc parseStorageType(typeStr: string): StorageType =
   case typeStr:
   of "pg": stPostgreSQL
   of "sqlite": stSQLite
-  of "git": stGit
   else:
     raise newException(ValueError, "Unknown storage type: " & typeStr)
 
@@ -110,22 +107,6 @@ proc parseStorageConfig(storageNode: JsonNode): StorageConfig =
         path: getDefaultStorageDirectory() / "db.sqlite",
         busyTimeout: 5000,
         enableWAL: true
-      ))
-  
-  of stGit:
-    if storageNode.hasKey("git"):
-      let gitNode = storageNode["git"]
-      result.git = some(GitConfig(
-        mode: gitNode.getOrDefault("mode").getStr("embedded"),
-        path: gitNode.getOrDefault("path").getStr("."),
-        onChange: if gitNode.hasKey("on_change"): some(gitNode["on_change"].getStr()) else: none(string)
-      ))
-    else:
-      # Default Git config
-      result.git = some(GitConfig(
-        mode: "embedded",
-        path: ".",
-        onChange: none(string)
       ))
 
 proc parseSearchConfig(searchNode: JsonNode): SearchConfig =

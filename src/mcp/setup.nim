@@ -7,28 +7,27 @@
 import asyncdispatch, json
 import ia
 import tools/agents, tools/codebase_search
-import tools/brain, tools/content, tools/knowledge, tools/development, tools/search
+import tools/content, tools/knowledge, tools/development
 import resources/resource_tools
 
-proc setupAllMcp*(sv: McpServer) =
+proc setupAllMcp*(sv: McpServer): Future[void] {.async.} =
   ## Set up all MCP components organized by category
   
   echo "🎭 Registering MCP components..."
   
-  # Initialize brain first
-  echo "🧠 Initializing brain..."
-  waitFor setupBrainTools(sv)
+  # TODO: Initialize brain when tools are converted
+  # echo "🧠 Initializing brain..."
+  # await setupBrainTools(sv)
   
   # MCP Tools
   echo "🔧 Setting up tools..."
   setupAgents(sv)
   setupCodebaseSearchTools(sv, ".")
   
-  # Brain-backed tools
-  waitFor setupContentTools(sv)
-  waitFor setupKnowledgeTools(sv)
-  waitFor setupDevelopmentTools(sv)
-  waitFor setupSearchTools(sv)
+  # Brain-backed tools (using new typed system with CRUD+search templates)
+  await setupContentTools(sv)
+  await setupKnowledgeTools(sv)
+  await setupDevelopmentTools(sv)
   
   # MCP Resources
   echo "📦 Setting up resources..."

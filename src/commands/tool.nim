@@ -1,56 +1,92 @@
 ##[
-  Tool Commands - Direct tool execution without HTTP/MCP protocol
+  Tool Commands - Direct tool execution via MCP
   
   Implements:
-  - tekelili tool list: Show all available tools with schemas
+  - tekelili tool list: Show all available tools 
   - tekelili tool call: Execute a tool directly with JSON args
 ]##
 
 import asyncdispatch, json, strutils, os
-import ../core/tools
-import mcp/protocol
+import ia
+import ../mcp/setup
 
 proc toolListCommand*(srcidxMode: string = "embedded") {.async.} =
-  ## Implements `tekelili tool list` command
-  echo "🔧 Available Tekelili Tools:\n"
+  ## List all available MCP tools
+  echo "🔧 Available Tekelili MCP Tools:\n"
   
-  let registry = await createFullToolRegistry(srcidxMode, ".", verbose = true)
-  let tools = registry.listTools()
+  # Create a minimal MCP server to get tool list
+  let transport = newStdioTransport()
+  let server = newMcpServer("tekelili", "1.0.0", transport)
   
-  if tools.len == 0:
-    echo "No tools registered."
-    return
+  # Set up tools
+  await setupAllMcp(server)
   
-  for tool in tools:
-    echo "📦 " & tool.name
-    echo "   " & tool.description
-    echo "   Input:  " & $tool.input
-    echo "   Output: " & $tool.output
-    echo ""
+  # List tools by calling the MCP tools/list method directly
+  try:
+    let toolsListRequest = %*{
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list"
+    }
+    
+    let response = await server.handle(toolsListRequest)
+    
+    if response.hasKey("result") and response["result"].hasKey("tools"):
+      let tools = response["result"]["tools"]
+      
+      if tools.len == 0:
+        echo "No tools registered."
+        return
+      
+      for tool in tools:
+        echo "📦 " & tool["name"].getStr()
+        echo "   " & tool["description"].getStr()
+        if tool.hasKey("inputSchema"):
+          echo "   Input:  " & $tool["inputSchema"]
+        echo ""
+    else:
+      echo "❌ Failed to get tools list: " & $response
+  except Exception as e:
+    echo "❌ Error listing tools: " & e.msg
 
 proc toolCallCommand*(toolName: string, rawJson: string, srcidxMode: string = "embedded") {.async.} =
-  ## Implements `tekelili tool call <name> --raw <json>` command
+  ## Execute an MCP tool directly
   echo "🚀 Calling tool: " & toolName
   echo "📝 Arguments: " & rawJson
   echo ""
   
-  let registry = await createFullToolRegistry(srcidxMode, ".", verbose = true)
+  # Create a minimal MCP server
+  let transport = newStdioTransport()
+  let server = newMcpServer("tekelili", "1.0.0", transport)
   
-  if not registry.hasTool(toolName):
-    echo "❌ Error: Tool '" & toolName & "' not found"
-    echo ""
-    echo "Available tools:"
-    let names = registry.getToolNames()
-    for name in names:
-      echo "  - " & name
-    quit(1)
+  # Set up tools
+  await setupAllMcp(server)
   
   try:
     let args = parseJson(rawJson)
-    let result = waitFor registry.callTool(toolName, args)
     
-    echo "✅ Result:"
-    echo result.pretty()
+    # Create MCP tools/call request
+    let toolCallRequest = %*{
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/call",
+      "params": {
+        "name": toolName,
+        "arguments": args
+      }
+    }
+    
+    let response = await server.handle(toolCallRequest)
+    
+    if response.hasKey("result"):
+      echo "✅ Result:"
+      echo response["result"].pretty()
+    elif response.hasKey("error"):
+      echo "❌ Tool Error: " & response["error"]["message"].getStr()
+      quit(1)
+    else:
+      echo "❌ Unexpected response: " & $response
+      quit(1)
     
   except JsonParsingError as e:
     echo "❌ JSON Error: " & e.msg

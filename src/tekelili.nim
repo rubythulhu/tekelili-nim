@@ -131,19 +131,7 @@ proc main() {.async.} =
       quit(1)
       
   of "serve":
-    var port = 24680
-    
-    # Parse --port argument  
-    for i in 1..<args.len:
-      if args[i] == "--port" and i + 1 < args.len:
-        try:
-          port = parseInt(args[i + 1])
-        except ValueError:
-          echo "Error: invalid port number"
-          quit(1)
-        break
-    
-    await serveCommand(port)
+    await serveCommand(args)
   
   of "stdio":
     await stdioCommand(srcidxMode, verbose)
