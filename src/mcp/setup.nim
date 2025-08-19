@@ -4,7 +4,7 @@
   Central registry organized by MCP categories.
 ]##
 
-import asyncdispatch, json
+import asyncdispatch
 import ia
 import tools/agents, tools/codebase_search
 import tools/content, tools/knowledge, tools/development
@@ -31,7 +31,7 @@ proc setupAllMcp*(sv: McpServer): Future[void] {.async.} =
   
   # MCP Resources
   echo "📦 Setting up resources..."
-  setupResourceTools(sv)
+  setupResourceTools(sv, nil)
   
   # TODO: MCP Prompts
   echo "💬 Setting up prompts..."

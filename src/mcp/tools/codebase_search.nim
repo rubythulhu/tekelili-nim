@@ -4,7 +4,7 @@
   Clean, type-safe MCP tools for git-aware code search and indexing.
 ]##
 
-import asyncdispatch, json, strutils, streams, os, times, db_connector/db_sqlite, sequtils
+import asyncdispatch, json, strutils, os, times, db_connector/db_sqlite, sequtils
 import ia
 import ../../git/repository
 

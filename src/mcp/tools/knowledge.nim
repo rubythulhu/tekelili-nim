@@ -8,7 +8,6 @@
 import strutils, options, times
 import ia
 import brain
-import ../../brain/discovery
 
 # Type definitions for knowledge tools
 type

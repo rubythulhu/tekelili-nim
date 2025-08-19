@@ -5,7 +5,7 @@
 ]##
 
 import asyncdispatch, json, strutils, tables
-import ia
+import ia  # This should now only export one Context type
 import ../../brain/discovery
 
 # Type definitions for agent tools

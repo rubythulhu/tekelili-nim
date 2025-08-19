@@ -2,7 +2,7 @@
 ##
 ## Exposes all brain content through MCP resources with clean tekelili:// URIs
 
-import std/[asyncdispatch, options, strutils, json, sequtils]
+import std/[asyncdispatch, options, strutils, json]
 import ../brain/brain
 
 type

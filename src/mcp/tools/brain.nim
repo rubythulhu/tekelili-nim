@@ -5,7 +5,7 @@
   Each collection gets: create, read, update, delete, list, search tools automatically.
 ]##
 
-import asyncdispatch, json, strutils, options, sequtils
+# All imports are provided by ia
 import ia
 
 ##[

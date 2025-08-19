@@ -2,7 +2,7 @@
 ##
 ## Embedded SQLite backend requiring no external dependencies
 
-import std/[asyncdispatch, options, times, strutils, json, sequtils, os]
+import std/[asyncdispatch, options, times, strutils, json, os]
 import pkg/db_connector/db_sqlite
 import ../brain
 

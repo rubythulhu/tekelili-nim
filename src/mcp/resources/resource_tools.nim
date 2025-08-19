@@ -6,23 +6,15 @@
 
 import asyncdispatch, json, strutils, options
 import ia
-import ../../brain/brain, ../../brain/resources
-import ../../brain/factory
+import ../../brain/brain
 
-# Global brain instance for resource handlers
-var brainInstance: Brain = nil
-
-proc initResourceBrain*(brain: Brain) =
-  ## Initialize the brain instance for resource handlers
-  brainInstance = brain
-
-proc setupResourceTools*(sv: McpServer) =
+proc setupResourceTools*(sv: McpServer, brain: Brain = nil) =
   ## Register real brain resources using beautiful API
   
   # Dynamic resource: list all available content
   sv.resource "tekelili://resources", "List all available brain resources":
-    proc(ctx: Context): JsonNode =
-      if brainInstance == nil:
+    proc(ctx: Context): JsonNode {.gcsafe.} =
+      if brain == nil:
         return %*{
           "contents": [{
             "type": "text",
@@ -51,8 +43,8 @@ Use the search tools to discover specific pack and content IDs."""
 
   # Dynamic content pack resource
   sv.resource "tekelili://pack/shoggoths-team", "Shoggoths Team content pack":
-    proc(ctx: Context): JsonNode =
-      if brainInstance == nil:
+    proc(ctx: Context): JsonNode {.gcsafe.} =
+      if brain == nil:
         return %*{
           "contents": [{
             "type": "text", 
@@ -88,7 +80,7 @@ This pack contains the core personalities that demonstrate the creative vision b
 
   # Specific agent resource
   sv.resource "tekelili://agent/shoggoths-team/expired-yogurt-oracle", "The Expired Yogurt Oracle":
-    proc(ctx: Context): JsonNode =
+    proc(ctx: Context): JsonNode {.gcsafe.} =
       return %*{
         "contents": [{
           "type": "text",

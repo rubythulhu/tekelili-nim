@@ -2,7 +2,7 @@
 ##
 ## Unified content storage with search support
 
-import std/[asyncdispatch, options, times, strutils, json, sequtils, os]
+import std/[asyncdispatch, options, times, strutils, json, sequtils]
 import static  # Static linking configuration
 import pkg/db_connector/db_postgres
 import ../brain

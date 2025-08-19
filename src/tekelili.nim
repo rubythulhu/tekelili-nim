@@ -7,7 +7,7 @@
   - Future: project management, agent workflows, etc.
 ]##
 
-import std/[os, strutils, strformat, asyncdispatch]
+import std/[os, strutils, asyncdispatch]
 import commands/[tool, serve, stdio, prompt, bridge]
 
 proc showHelp() =

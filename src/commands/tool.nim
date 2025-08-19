@@ -6,7 +6,7 @@
   - tekelili tool call: Execute a tool directly with JSON args
 ]##
 
-import asyncdispatch, json, strutils, os
+import asyncdispatch, json, strutils
 import ia
 import ../mcp/setup
 
@@ -17,6 +17,22 @@ proc toolListCommand*(srcidxMode: string = "embedded") {.async.} =
   # Create a minimal MCP server to get tool list
   let transport = newStdioTransport()
   let server = newMcpServer("tekelili", "1.0.0", transport)
+  
+  # Initialize server first
+  let initRequest = %*{
+    "jsonrpc": "2.0",
+    "id": 0,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {}
+    }
+  }
+  
+  let initResponse = await server.handle(initRequest)
+  if initResponse.hasKey("error"):
+    echo "❌ Failed to initialize server: " & initResponse["error"]["message"].getStr()
+    return
   
   # Set up tools
   await setupAllMcp(server)
@@ -58,6 +74,22 @@ proc toolCallCommand*(toolName: string, rawJson: string, srcidxMode: string = "e
   # Create a minimal MCP server
   let transport = newStdioTransport()
   let server = newMcpServer("tekelili", "1.0.0", transport)
+  
+  # Initialize server first
+  let initRequest = %*{
+    "jsonrpc": "2.0",
+    "id": 0,
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {}
+    }
+  }
+  
+  let initResponse = await server.handle(initRequest)
+  if initResponse.hasKey("error"):
+    echo "❌ Failed to initialize server: " & initResponse["error"]["message"].getStr()
+    return
   
   # Set up tools
   await setupAllMcp(server)

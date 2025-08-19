@@ -4,7 +4,7 @@
   Slim wrapper that starts HTTP transport and serves MCP using core/mcp_setup.
 ]##
 
-import asyncdispatch, json, os, strutils
+import asyncdispatch, json, strutils
 import ia
 import ../mcp/setup
 

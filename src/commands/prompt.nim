@@ -6,7 +6,7 @@
   - tekelili prompt get: Generate a prompt directly with JSON args
 ]##
 
-import asyncdispatch, json, strutils, os
+import asyncdispatch, json, strutils
 import ia
 import ../core/tools
 
