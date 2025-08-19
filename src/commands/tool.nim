@@ -8,15 +8,16 @@
 
 import asyncdispatch, json, strutils
 import ia
-import ../mcp/setup
+import ../server
 
 proc toolListCommand*(srcidxMode: string = "embedded") {.async.} =
   ## List all available MCP tools
   echo "🔧 Available Tekelili MCP Tools:\n"
   
-  # Create a minimal MCP server to get tool list
+  # Use singleton server (already set up)
+  let server = mcpServer
   let transport = newStdioTransport()
-  let server = newMcpServer("tekelili", "1.0.0", transport)
+  server.transport = transport
   
   # Initialize server first
   let initRequest = %*{
@@ -33,9 +34,6 @@ proc toolListCommand*(srcidxMode: string = "embedded") {.async.} =
   if initResponse.hasKey("error"):
     echo "❌ Failed to initialize server: " & initResponse["error"]["message"].getStr()
     return
-  
-  # Set up tools
-  await setupAllMcp(server)
   
   # List tools by calling the MCP tools/list method directly
   try:
@@ -71,9 +69,8 @@ proc toolCallCommand*(toolName: string, rawJson: string, srcidxMode: string = "e
   echo "📝 Arguments: " & rawJson
   echo ""
   
-  # Create a minimal MCP server
-  let transport = newStdioTransport()
-  let server = newMcpServer("tekelili", "1.0.0", transport)
+  # Use singleton server
+  let server = mcpServer
   
   # Initialize server first
   let initRequest = %*{
@@ -91,8 +88,7 @@ proc toolCallCommand*(toolName: string, rawJson: string, srcidxMode: string = "e
     echo "❌ Failed to initialize server: " & initResponse["error"]["message"].getStr()
     return
   
-  # Set up tools
-  await setupAllMcp(server)
+  # Server is already set up via singleton
   
   try:
     let args = parseJson(rawJson)

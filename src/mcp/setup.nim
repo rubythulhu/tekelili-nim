@@ -4,20 +4,21 @@
   Central registry organized by MCP categories.
 ]##
 
-import asyncdispatch
+import asyncdispatch, times
 import ia
 import tools/agents, tools/codebase_search
 import tools/content, tools/knowledge, tools/development
 import resources/resource_tools
+# import ../brain/brain, ../brain/config
 
 proc setupAllMcp*(sv: McpServer): Future[void] {.async.} =
   ## Set up all MCP components organized by category
   
   echo "🎭 Registering MCP components..."
   
-  # TODO: Initialize brain when tools are converted
+  # TODO: Initialize brain for tools that need it
   # echo "🧠 Initializing brain..."
-  # await setupBrainTools(sv)
+  # let brain = await createBrain()
   
   # MCP Tools
   echo "🔧 Setting up tools..."
@@ -33,8 +34,9 @@ proc setupAllMcp*(sv: McpServer): Future[void] {.async.} =
   echo "📦 Setting up resources..."
   setupResourceTools(sv, nil)
   
-  # TODO: MCP Prompts
+  # MCP Prompts
   echo "💬 Setting up prompts..."
-  # setupPrompts(sv)
+  # Note: Legacy prompts from core/tools.nim are automatically registered
+  # TODO: Re-enable sophisticated hello prompts with brain integration when type conflicts are resolved
   
   echo "✨ All MCP components registered!"

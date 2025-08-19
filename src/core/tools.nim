@@ -67,58 +67,6 @@ proc getSamplePrompts*(): JsonNode =
       "title": "hello",
       "description": "Generates a silly random greeting to test dynamic prompts with no arguments",
       "arguments": []
-    },
-    "debug": {
-      "name": "debug",
-      "title": "Debug Assistant", 
-      "description": "Get debugging help for your code",
-      "arguments": [
-        {
-          "name": "language",
-          "type": "string",
-          "description": "Programming language",
-          "required": false,
-          "enum": ["nim", "rust", "typescript", "python", "javascript", "go", "java", "cpp", "c"]
-        },
-        {
-          "name": "urgency",
-          "type": "string", 
-          "description": "How urgent is this bug?",
-          "required": false,
-          "enum": ["low", "medium", "high", "critical"]
-        }
-      ]
-    },
-    "review": {
-      "name": "review",
-      "title": "Code Review",
-      "description": "Get a thorough code review with suggestions",
-      "arguments": [
-        {
-          "name": "code",
-          "type": "string",
-          "description": "The code to review",
-          "required": true
-        },
-        {
-          "name": "focus_area",
-          "type": "string",
-          "description": "What aspect to focus on",
-          "required": false,
-          "enum": ["performance", "readability", "security", "maintainability", "general"]
-        }
-      ]
-    },
-    "plan-vacation": {
-      "name": "plan-vacation",
-      "title": "Plan a vacation",
-      "description": "Guide through vacation planning process",
-      "arguments": [
-        { "name": "destination", "type": "string", "required": true },
-        { "name": "duration", "type": "number", "description": "days" },
-        { "name": "budget", "type": "number", "required": false },
-        { "name": "interests", "type": "array", "items": { "type": "string" } }
-      ]
     }
   }
 
@@ -140,27 +88,6 @@ proc promptHandler*(name: string, args: JsonNode): Future[JsonNode] {.async, gcs
       promptContent = "🎬 **SCENARIO SIGN-IN** - Random scenario selection not yet implemented in prompt mode. Use the scenario_sign_in MCP tool instead."
     else:
       promptContent = "🎬 **SCENARIO SIGN-IN** - Searching for scenario: '" & scenarioQuery & "' - Use the scenario_sign_in MCP tool instead."
-  of "debug":
-    # MCP prompt args come as named object: {"language": "...", "urgency": "..."}
-    let language = if args.hasKey("language"): args["language"].getStr() else: "your preferred language"
-    let urgency = if args.hasKey("urgency"): args["urgency"].getStr() else: "medium"
-    promptContent = "🐛 Debug Assistant ready! I'm here to help you debug " & language & " code with " & urgency & " priority.\n\nWhat's the issue you're facing? Please describe:\n- The expected behavior\n- The actual behavior\n- Any error messages\n- Relevant code snippets\n\nLet's solve this systematically!"
-    
-  of "review":
-    # MCP prompt args come as named object: {"code": "...", "focus_area": "..."}
-    let code = if args.hasKey("code"): args["code"].getStr() else: "[No code provided]"
-    let focusArea = if args.hasKey("focus_area"): args["focus_area"].getStr() else: "general"
-    promptContent = "📋 Code Review focusing on " & focusArea & ":\n\n```\n" & code & "\n```\n\nI'll analyze this code and provide specific suggestions for improvement. Here's what I'm looking for:\n\n✅ Best practices\n✅ Potential issues\n✅ Optimization opportunities\n✅ Readability improvements\n\nLet me give you detailed feedback..."
-    
-  of "plan-vacation":
-    # MCP prompt args come as named object: {"destination": "...", "duration": "..."}
-    let destination = if args.hasKey("destination"): args["destination"].getStr() else: "[destination needed]"
-    let duration = if args.hasKey("duration"): args["duration"].getStr() else: "unknown"
-    let budget = if args.hasKey("budget"): "$" & args["budget"].getStr() else: "flexible budget"
-    let interestsList = if args.hasKey("interests"): args["interests"].getStr() else: "general sightseeing"
-    
-    promptContent = "🌴 Vacation Planning Assistant\n\n📍 **Destination:** " & destination & "\n⏰ **Duration:** " & duration & " days\n💰 **Budget:** " & budget & "\n🎯 **Interests:** " & interestsList & "\n\nLet me help you plan an amazing trip! I'll provide:\n\n✈️ Travel logistics and timing\n🏨 Accommodation recommendations\n🗺️ Must-see attractions and activities\n🍽️ Local dining suggestions\n💡 Insider tips and cultural notes\n📱 Practical travel information\n\nLet's create your perfect vacation itinerary!"
-    
   of "hello":
     # Random silly greetings list
     let greetings = [

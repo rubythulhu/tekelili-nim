@@ -6,15 +6,15 @@
 
 import asyncdispatch, json
 import ia
-import setup
-import mcp/setup as mcpsetup
+import server
 
 # Re-export what the commands need
 export Transport, McpServer, newStdioTransport, newHttpTransport
 
 proc setup*(transport: Transport): Future[McpServer] {.async.} =
-  ## Set up a complete Tekelili MCP server
-  return await setupTekelili("tekelili", "0.1.0", transport)
+  ## Set up a complete Tekelili MCP server using singleton
+  mcpServer.transport = transport
+  return mcpServer
 
 # Main CLI entry point
 when isMainModule:
@@ -34,11 +34,10 @@ when isMainModule:
     of "stdio":
       echo "🎭 Starting Tekelili STDIO mode..." 
       let transport = newStdioTransport()
-      let server = newMcpServer("tekelili", "0.1.0", nil)
-      await mcpsetup.setupAllMcp(server)
+      mcpServer.transport = transport
       await transport.serve proc(msg: JsonNode): Future[JsonNode] {.async, gcsafe.} =
         try:
-          return await server.handle(msg)
+          return await mcpServer.handle(msg)
         except Exception as e:
           echo "Error handling message: ", e.msg
           return %*{"error": "Internal server error"}
