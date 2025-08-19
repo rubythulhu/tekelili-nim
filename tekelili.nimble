@@ -10,8 +10,7 @@ bin           = @["tekelili"]
 requires "nim >= 2.0.0"
 requires "parsetoml"
 requires "db_connector"
-
-# Local dependencies - ia is linked via nim.cfg path
+requires "ia"
 
 # Build tasks using organized cache structure
 task build, "Build debug binary (default for development)":

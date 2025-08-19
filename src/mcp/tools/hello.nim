@@ -6,7 +6,7 @@
 ]##
 
 import std/[asyncdispatch, json, options, tables, strutils, sequtils]
-import ../../../../ia/src/[dynprompt]
+import ia/dynprompt
 import ../../brain/[brain]
 
 # Agent personality parsing and template context
