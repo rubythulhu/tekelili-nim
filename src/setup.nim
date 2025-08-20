@@ -6,7 +6,7 @@
 
 import asyncdispatch
 import ia
-import mcp/setup
+# import mcp/setup  # TODO: Re-enable as we implement new modules
 
 proc setupTekelili*(name: string = "tekelili", version: string = "0.1.0", 
                    transport: Transport): Future[McpServer] {.async.} =
@@ -15,6 +15,6 @@ proc setupTekelili*(name: string = "tekelili", version: string = "0.1.0",
   let server = newMcpServer(name, version, transport)
   
   # Register all our MCP components
-  await setupAllMcp(server)
+  # await setupAllMcp(server)  # TODO: Re-enable as we implement modules
   
   return server

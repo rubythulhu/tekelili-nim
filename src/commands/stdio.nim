@@ -6,14 +6,13 @@
 
 import asyncdispatch, json
 import ia
-import ../mcp/setup
+import ../mcp
 
 proc stdioCommand*(srcidxMode: string = "embedded", verbose: bool = false): Future[void] {.async.} =
   echo "🎭 Starting Tekelili Stdio MCP Server..."
   
   let transport = newStdioTransport()
-  let server = newMcpServer("tekelili", "0.1.0", nil)
-  await setupAllMcp(server)
+  let server = await mcp.setup(transport)
   
   # Start serving via transport
   await transport.serve proc(msg: JsonNode): Future[JsonNode] {.async, gcsafe.} =

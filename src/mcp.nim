@@ -7,13 +7,18 @@
 import asyncdispatch, json
 import ia
 import server
+import mcp/content
 
-# Re-export what the commands need
-export Transport, McpServer, newStdioTransport, newHttpTransport
+# Re-export what the commands need from ia
+export McpServer, newStdioTransport
 
-proc setup*(transport: Transport): Future[McpServer] {.async.} =
+proc setup*(transport: ia.Transport): Future[McpServer] {.async.} =
   ## Set up a complete Tekelili MCP server using singleton
   mcpServer.transport = transport
+  
+  # Set up all namespaces with type-safe tools
+  await content.setup(mcpServer)
+  
   return mcpServer
 
 # Main CLI entry point

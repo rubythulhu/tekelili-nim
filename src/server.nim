@@ -6,7 +6,7 @@
 
 import asyncdispatch
 import ia
-import mcp/hello, mcp/knowledge
+# import mcp/hello, mcp/knowledge  # TODO: Re-enable as we implement new modules
 
 # Create the singleton MCP server instance
 let mcpServer* = newMcpServer("tekelili", "0.1.0", nil)
@@ -16,10 +16,10 @@ proc setupServer*(): Future[void] {.async.} =
   echo "🎭 Setting up Tekelili MCP Server..."
   
   # Core functionality (no namespace)
-  await hello.setup(mcpServer)
+  # await hello.setup(mcpServer)  # TODO: Re-enable as we implement modules
   
   # Namespaced functionality  
-  await knowledge.setup(mcpServer)
+  # await knowledge.setup(mcpServer)  # TODO: Re-enable as we implement modules
   
   echo "✨ Tekelili MCP Server ready!"
 

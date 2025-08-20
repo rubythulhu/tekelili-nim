@@ -29,10 +29,7 @@ method init*(brain: SqliteBrain): Future[void] {.async.} =
     raise newException(IOError, "Schema file not found: " & schemaPath)
   
   let schemaSQL = readFile(schemaPath)
-  for statement in schemaSQL.split(";"):
-    let trimmed = statement.strip()
-    if trimmed.len > 0:
-      brain.db.exec(sql(trimmed))
+  brain.db.exec(sql(schemaSQL))
   
   echo "SQLite brain initialized successfully at: ", brain.dbPath
 
